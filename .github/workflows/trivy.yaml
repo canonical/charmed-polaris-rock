@@ -62,7 +62,7 @@ jobs:
 
       # Binary scan, pebble + any non slice package
       - name: Run Trivy image vulnerability scanner
-        uses: aquasecurity/trivy-action@a9c7b0f06e461e9d4b4d1711f154ee024b8d7ab8 # v0.36.0
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           image-ref: "trivy/charmed-polaris-${{ matrix.arch }}:${{ github.sha }}"
           format: "sarif"
@@ -71,14 +71,14 @@ jobs:
           trivyignores: .trivyignore
 
       - name: Upload image Trivy results to GitHub Security tab
-        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4
         with:
           sarif_file: "trivy-image-results.sarif"
           category: ${{ matrix.arch }}
 
       # Chisel OS slices scan (via ssbom)
       - name: Run Trivy Chisel SBOM vulnerability scanner
-        uses: aquasecurity/trivy-action@a9c7b0f06e461e9d4b4d1711f154ee024b8d7ab8 # v0.36.0
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           scan-type: "sbom"
           scan-ref: "chisel.spdx.json"
@@ -88,13 +88,13 @@ jobs:
           trivyignores: .trivyignore
 
       - name: Upload Chisel Trivy results to GitHub Security tab
-        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4
         with:
           sarif_file: "trivy-chisel-results.sarif"
           category: "${{ matrix.arch }}-chisel"
 
       - name: Run Trivy in GitHub SBOM mode and submit image results to Dependency Graph
-        uses: aquasecurity/trivy-action@a9c7b0f06e461e9d4b4d1711f154ee024b8d7ab8 # v0.36.0
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         if: ${{ inputs.submit_dependency_graph }}
         with:
           scan-type: "image"
@@ -104,7 +104,7 @@ jobs:
           github-pat: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Submit Chisel SBOM to GitHub Dependency Graph
-        uses: aquasecurity/trivy-action@a9c7b0f06e461e9d4b4d1711f154ee024b8d7ab8 # v0.36.0
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         if: ${{ inputs.submit_dependency_graph }}
         with:
           scan-type: "sbom"
