@@ -25,7 +25,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Setup LXD
-        uses: canonical/setup-lxd@148b75cb43f4ac1356752fad771cc418cb215033 # main
+        uses: canonical/setup-lxd@26bc8446fd35b5a48b491c62e01ac3ee570a9b7c # main
         with:
           channel: 6/stable
 
